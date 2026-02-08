@@ -1,0 +1,18 @@
+#include <Servo.h>
+
+Servo myServo;
+
+void setup() {
+  Serial.begin(9600);
+  myServo.attach(9);
+  myServo.write(90);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == 'L') myServo.write(30);
+    if (c == 'R') myServo.write(150);
+    if (c == 'C') myServo.write(90);
+  }
+}
